@@ -2,7 +2,7 @@
 
 An editorial, scroll-driven landing page for a menswear brand. Built with Next.js, GSAP ScrollTrigger and Lenis.
 
-It needs **no API keys, no database and no environment variables**. Early-access requests open the visitor's email app, addressed to the inbox set in `lib/brand.ts`.
+It needs **no API keys, no database and no environment variables**. Okay Brand is a demo brand: the early-access form checks the email address and sends nothing.
 
 ## The page
 
@@ -12,14 +12,14 @@ Six chapters, each behaving differently so the scroll keeps surprising:
 2. **Manifesto**: a full stop on a dark ground; the sentence lights up word by word.
 3. **The cloth**: an asymmetric spread with wipe reveals and a drifting inset.
 4. **The studio**: a collection walked sideways (pinned on desktop, native swipe on phones), every piece labelled with name, fabric and fit.
-5. **The looks**: the peak. The section pins and the scroll turns the pages of a lookbook. Whichever look you stop on regrades the page and is attached to your early-access request.
+5. **The looks**: the peak. The section pins and the scroll turns the pages of a lookbook. The look you tap regrades the page and is named on the early-access form.
 6. **Early access**: the one action.
 
 Reduced-motion visitors get the same content with no pinning, no smooth scrolling and no animated entrances.
 
 ## Make it yours
 
-- `lib/brand.ts`: brand name, edition, contact email, social links (leave a URL empty to hide it).
+- `lib/brand.ts`: brand name, edition, social links (leave a URL empty to hide it).
 - `lib/content.ts`: the looks, hotspots and studio labels. The garment names and fabric notes are placeholder copy.
 - `public/logo.svg` and `app/icon.svg`: replace with your logo.
 - `public/photos/`: the photos are free-licence images from [Unsplash](https://unsplash.com). Swap in your own shoot before using this for a real brand.

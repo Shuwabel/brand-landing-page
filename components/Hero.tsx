@@ -17,20 +17,25 @@ export default function Hero() {
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.from(".hero__line", {
-          yPercent: 112,
-          duration: 1.1,
-          ease: "power4.out",
-          stagger: 0.1,
-        });
-        gsap.from(".hero__fade", {
-          opacity: 0,
-          y: 16,
-          duration: 0.9,
-          ease: "power3.out",
-          stagger: 0.1,
-          delay: 0.45,
-        });
+        // On a slow line the page is read before the script arrives: do not hide it again.
+        const paint = performance.getEntriesByName("first-contentful-paint")[0];
+        const late = paint && performance.now() - paint.startTime > 800;
+        if (!late) {
+          gsap.from(".hero__line", {
+            yPercent: 112,
+            duration: 1.1,
+            ease: "power4.out",
+            stagger: 0.1,
+          });
+          gsap.from(".hero__fade", {
+            opacity: 0,
+            y: 16,
+            duration: 0.9,
+            ease: "power3.out",
+            stagger: 0.1,
+            delay: 0.45,
+          });
+        }
         gsap.fromTo(
           ".hero__img",
           { yPercent: -6 },

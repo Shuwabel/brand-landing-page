@@ -33,18 +33,9 @@ export default function Contact() {
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const form = e.currentTarget;
-    const email = String(new FormData(form).get("email") ?? "").trim();
-    if (!email) return;
-
-    // No backend or API keys: the request opens in the visitor's own email app.
-    const lines = [`Please add me to the early access list: ${email}`];
-    if (favourite) lines.push(`Favourite look: ${favourite.name}`);
-    const subject = encodeURIComponent(`${brand.name}: early access request`);
-    const body = encodeURIComponent(lines.join("\n"));
-    window.location.href = `mailto:${brand.contactEmail}?subject=${subject}&body=${body}`;
-    setStatus("Your email app should open with the request ready to send.");
-    form.reset();
+    // A demo brand: the browser checks the address, and nothing leaves the page.
+    setStatus("Nothing was sent: this is a demo brand.");
+    e.currentTarget.reset();
   };
 
   return (
@@ -66,8 +57,8 @@ export default function Contact() {
 
         <div className="contact__grid">
           <p className="contact__lede">
-            The first edit goes to a short list before it goes anywhere else. Leave your email and
-            we will write back with details.
+            The first edit goes to a short list before it goes anywhere else. This is a demo brand,
+            so requests are not sent or answered.
           </p>
 
           <form className="form" onSubmit={onSubmit}>
@@ -85,7 +76,7 @@ export default function Contact() {
               />
             </div>
             <p className="form__pick">
-              {favourite ? `Your favourite look, ${favourite.name}, goes with the request.` : ""}
+              {favourite ? `Your favourite look: ${favourite.name}.` : ""}
             </p>
             <div>
               <button type="submit" className="btn">

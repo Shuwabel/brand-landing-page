@@ -4,7 +4,7 @@ import { createContext, useContext, useMemo, useState, type ReactNode } from "re
 import { looks, type Look } from "@/lib/content";
 
 type LookState = {
-  /** The look the visitor stopped on last, or null until they visit the lookbook. */
+  /** The look the visitor tapped last, or null until they tap one. */
   favourite: Look | null;
   setFavourite: (id: string) => void;
 };

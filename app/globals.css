@@ -193,10 +193,11 @@ body::after {
 .folio--bar {
   inset: 0 0 auto 0;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--s4);
-  padding: var(--s4) var(--gutter);
+  column-gap: var(--s4);
+  padding: var(--s2) var(--gutter);
   background: color-mix(in srgb, var(--paper) 88%, transparent);
   backdrop-filter: blur(8px);
 }
@@ -206,6 +207,7 @@ body::after {
   display: inline-flex;
   align-items: center;
   gap: var(--s3);
+  min-height: 44px;
   font-weight: 800;
 }
 
@@ -214,12 +216,20 @@ body::after {
   height: 28px;
 }
 
-.folio__cta {
-  white-space: nowrap;
+.folio .folio__cta {
+  display: inline-flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: flex-end;
+  max-width: max-content;
+  min-height: 44px;
+  margin-left: auto;
+  padding-bottom: 3px;
   font-size: 0.6875rem;
   letter-spacing: 0.1em;
-  border-bottom: 1px solid currentColor;
-  padding-bottom: 2px;
+  text-align: right;
+  text-decoration: underline 1px;
+  text-underline-offset: 6px;
 }
 
 .folio--side {
@@ -492,6 +502,7 @@ body::after {
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   padding-inline: var(--gutter);
+  scroll-padding-inline: var(--gutter);
   scrollbar-width: thin;
 }
 
@@ -709,6 +720,18 @@ body::after {
 
   .looks__stage {
     max-height: 38svh;
+    container-type: size;
+  }
+
+  .looks__stage .looks__photo img {
+    object-position: var(--pos-phone);
+  }
+
+  .looks__stage .spot {
+    top: min(
+      calc(var(--y) + var(--lift) * (100cqw / var(--ratio) - 100cqh)),
+      calc(100% - 14px)
+    );
   }
 
   .looks__note {
@@ -722,6 +745,18 @@ body::after {
 
   .looks__fabric {
     margin-bottom: var(--s3);
+  }
+}
+
+/* Short phones: tighter picks (two a row) and a smaller stage, so the details stay on screen */
+@media (max-width: 899px) and (max-height: 700px) {
+  .looks__pick {
+    gap: var(--s2);
+    padding-inline: var(--s3);
+  }
+
+  .looks__stage {
+    max-height: 36svh;
   }
 }
 
@@ -745,10 +780,12 @@ body::after {
 
 .looks__photo img {
   object-fit: cover;
+  object-position: var(--pos);
 }
 
 .spot {
   position: absolute;
+  top: var(--y);
   z-index: 3;
   width: 44px;
   height: 44px;

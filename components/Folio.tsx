@@ -2,13 +2,9 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { brand } from "@/lib/brand";
 import { chapters } from "@/lib/content";
 import { jumpTo } from "@/lib/scroll";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const CTA_LABEL = "Request early access";
 
@@ -17,26 +13,21 @@ export default function Folio() {
   const [chapter, setChapter] = useState(0);
   const [night, setNight] = useState(false);
 
+  // Reads what is really on the middle line of the screen, so pinned chapters count too.
   useEffect(() => {
-    const triggers: ScrollTrigger[] = [];
-    document.querySelectorAll<HTMLElement>("[data-chapter]").forEach((el) => {
-      const index = Number(el.dataset.chapter);
-      const isNight = el.dataset.ground === "night";
-      triggers.push(
-        ScrollTrigger.create({
-          trigger: el,
-          start: "top 50%",
-          end: "bottom 50%",
-          onToggle: (self) => {
-            if (self.isActive) {
-              setChapter(index);
-              setNight(isNight);
-            }
-          },
-        }),
-      );
-    });
-    return () => triggers.forEach((t) => t.kill());
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target as HTMLElement;
+          setChapter(Number(el.dataset.chapter));
+          setNight(el.dataset.ground === "night");
+        });
+      },
+      { rootMargin: "-50% 0px" },
+    );
+    document.querySelectorAll("[data-chapter]").forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
   }, []);
 
   const go = (e: React.MouseEvent) => {

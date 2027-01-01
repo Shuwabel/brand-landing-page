@@ -18,6 +18,8 @@ export type Look = {
   position: string; // object-position for the 4:5 stage crop
   ground: string; // page ground while this look is active
   accent: string; // accent while this look is active
+  ink: string; // the accent mixed dark enough for the light grounds
+  phoneCrop?: { y: number; ratio: number }; // keeps the head in the shorter phone stage
   spots: { x: number; y: number; name: string; note: string }[];
 };
 
@@ -31,6 +33,8 @@ export const looks: Look[] = [
     position: "50% 30%",
     ground: "#21140d",
     accent: "#eba46c",
+    ink: "#95491c",
+    phoneCrop: { y: 5, ratio: 1700 / 2126 },
     spots: [
       { x: 50, y: 52, name: "Camp-collar shirt", note: "Printed viscose with a relaxed, open drape." },
       { x: 50, y: 91, name: "Straight trouser", note: "Black cotton twill, mid rise." },
@@ -45,6 +49,7 @@ export const looks: Look[] = [
     position: "50% 20%",
     ground: "#0d1330",
     accent: "#97a8ff",
+    ink: "#2f45b5",
     spots: [
       { x: 42, y: 72, name: "Unstructured blazer", note: "Washed linen, soft shoulder, no padding." },
     ],
@@ -58,6 +63,7 @@ export const looks: Look[] = [
     position: "50% 35%",
     ground: "#101f16",
     accent: "#b6dd95",
+    ink: "#456329",
     spots: [
       { x: 50, y: 60, name: "Wrap top", note: "Soft-drape viscose, short sleeve." },
       { x: 50, y: 90, name: "Wide trouser", note: "Sold as a set or on its own." },
@@ -72,6 +78,8 @@ export const looks: Look[] = [
     position: "50% 30%",
     ground: "#1d1511",
     accent: "#dba97d",
+    ink: "#80522d",
+    phoneCrop: { y: 17, ratio: 1700 / 2550 },
     spots: [
       { x: 46, y: 66, name: "Overshirt", note: "Brushed suede, boxy cut, worn as a jacket." },
     ],

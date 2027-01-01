@@ -1,11 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { looks } from "@/lib/content";
+import { looks, type Look } from "@/lib/content";
 import { useLook } from "@/lib/look-context";
 import { scrollToY } from "@/lib/scroll";
 
@@ -13,8 +13,8 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 /**
  * The peak. The section pins and the scroll turns the pages of the lookbook.
- * Signature move: whichever look you stop on regrades the rest of the page
- * and rides along into your early-access request.
+ * Signature move: the look you tap regrades the rest of the page and is named
+ * on the early-access form. Scrolling only changes the photo.
  */
 export default function Lookbook() {
   const root = useRef<HTMLElement>(null);
@@ -23,7 +23,6 @@ export default function Lookbook() {
   const [previous, setPrevious] = useState<number | null>(null);
   const [spot, setSpot] = useState<number | null>(null);
   const { setFavourite } = useLook();
-  const visited = useRef(false);
 
   const select = (next: number) => {
     setActive((current) => {
@@ -46,7 +45,6 @@ export default function Lookbook() {
           pin: true,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
-            visited.current = true;
             const next = Math.min(looks.length - 1, Math.floor(self.progress * looks.length));
             select(next);
           },
@@ -63,16 +61,19 @@ export default function Lookbook() {
   );
 
   const look = looks[active];
+  // How far the phone crop moves the photo down, so each dot stays on the same piece.
+  const lift = look.phoneCrop
+    ? (parseFloat(look.position.split(" ")[1]) - look.phoneCrop.y) / 100
+    : 0;
 
-  // Share the active look with the rest of the page (accent + early-access request).
-  useEffect(() => {
-    if (!visited.current) return;
-    setFavourite(look.id);
-    document.documentElement.style.setProperty("--live", look.accent);
-  }, [look, setFavourite]);
+  // Only a tap counts as a choice: share it with the rest of the page (colour + form).
+  const choose = (chosen: Look) => {
+    setFavourite(chosen.id);
+    document.documentElement.style.setProperty("--live", chosen.ink);
+  };
 
   const pick = (index: number) => {
-    visited.current = true;
+    choose(looks[index]);
     const st = trigger.current;
     if (st) {
       const span = st.end - st.start;
@@ -129,6 +130,10 @@ export default function Lookbook() {
               <div
                 key={l.id}
                 className={`looks__photo${i === active ? " is-active" : i === previous ? " was-active" : ""}`}
+                style={{
+                  ["--pos" as string]: l.position,
+                  ["--pos-phone" as string]: l.phoneCrop ? `50% ${l.phoneCrop.y}%` : l.position,
+                }}
               >
                 <Image
                   src={l.image}
@@ -136,7 +141,6 @@ export default function Lookbook() {
                   fill
                   loading="eager"
                   sizes="(min-width: 900px) 520px, 90vw"
-                  style={{ objectPosition: l.position }}
                 />
               </div>
             ))}
@@ -145,10 +149,18 @@ export default function Lookbook() {
                 key={`${look.id}-${i}`}
                 type="button"
                 className="spot"
-                style={{ left: `${s.x}%`, top: `${s.y}%` }}
+                style={{
+                  left: `${s.x}%`,
+                  ["--y" as string]: `${s.y}%`,
+                  ["--lift" as string]: lift,
+                  ["--ratio" as string]: look.phoneCrop?.ratio ?? 1,
+                }}
                 aria-expanded={spot === i}
                 aria-label={`${s.name}: show details`}
-                onClick={() => setSpot(spot === i ? null : i)}
+                onClick={() => {
+                  choose(look);
+                  setSpot(spot === i ? null : i);
+                }}
               />
             ))}
           </div>

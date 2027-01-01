@@ -5,8 +5,6 @@ export const brand = {
   tagline: "Menswear made from honest cloth and clean cuts.",
   description:
     "Okay Brand makes menswear from honest cloth and clean cuts. Spring Edit is coming soon: request early access.",
-  // Early-access requests open the visitor's email app addressed to this inbox.
-  contactEmail: "hello@example.com",
   // Leave a URL empty to hide that social link.
   instagram: "",
   tiktok: "",
