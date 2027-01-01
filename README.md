@@ -43,3 +43,7 @@ Import the repository on Vercel. No environment variables are required.
 - `/components`: one component per chapter, plus the folio rail and smooth scroll
 - `/lib`: brand settings, page content, scroll helpers and the shared look state
 - `/public`: logo and photos
+
+## Licence
+
+[MIT](LICENSE) for the code. The photos keep their own Unsplash licence.
